@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PYRION — AI Skill Evolution
 
-## Getting Started
+Demo para el **AI Lab School Challenge**. Equipo **KRATOS**.
 
-First, run the development server:
+PYRION diagnostica la madurez en IA de un profesional (niveles 1–7), le entrega
+una ruta personalizada y evalúa misiones reales con una rúbrica explícita. Las
+cartas y la criatura son la capa de motivación; el avance profesional se
+demuestra con evidencia, no con puntos.
+
+## Stack
+
+- Next.js 16 (App Router) · React 19 · TypeScript
+- Tailwind CSS v4 (tokens en `src/app/globals.css`, sin `tailwind.config`)
+- `motion` para animaciones de revelado y tarjetas
+- Vitest para el motor determinista
+- Persistencia: `localStorage` detrás de una interfaz de repositorio
+
+## Correr
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verificar
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm test        # motor de diagnóstico, rúbrica y XP
+pnpm typecheck
+pnpm lint
+pnpm build
+```
 
-## Learn More
+## Variables de entorno
 
-To learn more about Next.js, take a look at the following resources:
+`OPENAI_API_KEY` es **opcional**. Sin clave, el mentor responde en modo local
+determinista y la rúbrica sigue evaluando normalmente: la demo nunca depende
+del proveedor.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Copia `.env.example` a `.env.local` si quieres conectar el modelo.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Decisiones de arquitectura
 
-## Deploy on Vercel
+- **El diagnóstico es determinista y puro.** `src/lib/scan.ts` calcula el nivel
+  como la media redondeada de las señales de cada respuesta. Las mismas
+  respuestas producen siempre el mismo nivel. El modelo no asigna niveles.
+- **La rúbrica decide, el modelo aconseja.** `src/lib/rubric.ts` evalúa con
+  reglas explicables sobre el texto. El mentor ayuda a estructurar la entrega,
+  no a calificarla.
+- **XP idempotente.** Cada evento tiene identidad `profile:type:ref`, así que
+  recargar o reenviar nunca duplica recompensas (`src/lib/xp.ts`).
+- **XP no cambia el nivel.** El nivel sale solo del diagnóstico.
+- **Sin Supabase en la v1.** La persistencia está detrás de `PyrionRepository`;
+  agregar un adaptador remoto no toca la UI.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Alcance de la demo
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Implementado (P0):
+
+- Onboarding de perfil profesional
+- SkillScan de 10 preguntas con nivel 1–7, fortalezas y brechas
+- Sobre inicial con revelado animado de 3 cartas deterministas
+- Panel con nivel, XP, criatura y siguiente misión
+- Colección de 12 cartas con estados y detalle
+- Mission Arena con 3 misiones, mentor y evaluación por rúbrica
+- Persistencia local y reinicio de demo
+
+Fuera de alcance (explícito): autenticación, multiusuario, ranking social,
+rachas, tokens transferibles y blockchain.
+
+## Guion de demo (2:30)
+
+1. `0:00` El problema: saber que hay que adoptar IA, sin saber por dónde.
+2. `0:25` Onboarding + diagnóstico → nivel y brechas.
+3. `0:50` Apertura del sobre y lectura de una carta.
+4. `1:15` Misión: usar el mentor y entregar.
+5. `1:55` Rúbrica, XP y evolución de la criatura.
+6. `2:20` Visión: PYRION · KRATOS.
+
+## Nota legal
+
+PYRION es un nombre de trabajo; su disponibilidad no está verificada. Las
+ilustraciones, la criatura, los nombres de cartas y el logotipo son originales:
+no se reutiliza propiedad intelectual de ninguna franquicia de cartas.
