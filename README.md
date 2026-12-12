@@ -33,6 +33,14 @@ pnpm lint
 pnpm build
 ```
 
+## Caso de evaluación de ejemplo
+
+```bash
+pnpm demo   # perfil → SkillScan → diagnóstico → misión → rúbrica, sin UI
+```
+
+Corre los motores reales sobre un caso concreto y determinista: las mismas respuestas siempre producen el mismo nivel y el mismo score.
+
 ## Variables de entorno
 
 `OPENAI_API_KEY` es **opcional**. Sin clave, el mentor responde en modo local
